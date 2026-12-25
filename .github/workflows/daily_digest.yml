@@ -15,7 +15,6 @@ on:
           - cronjob
 
   # 🛟 LƯỚI AN TOÀN: phòng khi cron-job.org gặp sự cố, GitHub sẽ tự chạy bù.
-  #    (Cron của GitHub có thể trễ 1-4 tiếng nên chỉ dùng làm dự phòng.)
   schedule:
     - cron: "30 23 * * *" # 06:30 VN
 
@@ -55,20 +54,21 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 🐍 Set up Python 3.12
+      - name: 🦀 Set up Rust Toolchain
         if: steps.guard.outputs.skip == 'false'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: "pip"
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: 📦 Install dependencies
+      - name: ⚡ Cache Cargo & Build Artifacts
+        if: steps.guard.outputs.skip == 'false'
+        uses: Swatinem/rust-cache@v2
+
+      - name: 🔨 Build Morning Pulse (Release)
         if: steps.guard.outputs.skip == 'false'
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          dpkg -s libssl-dev pkg-config >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq pkg-config libssl-dev)
+          cargo build --release
 
-      - name: 🚀 Run Morning Pulse Bot
+      - name: 🚀 Run Morning Pulse Bot (Rust)
         if: steps.guard.outputs.skip == 'false'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -78,7 +78,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python main.py
+        run: ./target/release/morning-pulse
 
       - name: 📝 Commit & Push Daily Digest + đánh dấu đã gửi
         if: steps.guard.outputs.skip == 'false'

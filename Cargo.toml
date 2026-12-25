@@ -1,0 +1,28 @@
+[package]
+name = "morning-pulse"
+version = "2.0.0"
+edition = "2021"
+description = "Trợ lý AI tự động tổng hợp & tóm tắt tin tức Công Nghệ + Bóng Đá Thế Giới mỗi sáng (Rust Edition)"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+feed-rs = "2.1"
+futures = "0.3"
+log = "0.4"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "gzip"] }
+scraper = "0.20"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+tokio = { version = "1.41", features = ["rt-multi-thread", "macros", "time", "sync"] }
+url = "2.5"
+uuid = { version = "1.11", features = ["v4"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
