@@ -1,6 +1,10 @@
 # 📚 Kho Lưu Trữ Bản Tin Hàng Ngày (Daily Digests)
 
-> Tổng cộng **52 bản tin** đã được lưu trữ tự động (sắp xếp từ mới nhất).
+> Tổng cộng **53 bản tin** đã được lưu trữ tự động (sắp xếp từ mới nhất).
+
+### 🗓️ Tháng 01/2027 (1 bản tin)
+
+- 📅 **[2027-01-01](./2027-01-01.md)**
 
 ### 🗓️ Tháng 12/2026 (31 bản tin)
 
